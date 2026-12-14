@@ -65,7 +65,7 @@ public class DLCADataChannel : MonoBehaviour
                 // bytes.
                 string message = System.Text.Encoding.UTF8.GetString(bytes);
                 Debug.Log(string.Format("DLCADataChannel Receive Text: {0}", message));
-                GameObject go = GameObject.Find("Canvas/Text");
+                GameObject go = GameObject.Find("Canvas/DataPanel/Text");
                 if (go != null)
                 {
                     Text ta = go.GetComponent<Text>();

@@ -216,7 +216,7 @@ public class DLCAAppEventChannel : MonoBehaviour
 
     void EnsureEventText()
     {
-        GameObject existing = GameObject.Find("Canvas/EventText");
+        GameObject existing = GameObject.Find("Canvas/EventPanel/EventText");
         if (existing != null)
             eventText = existing.GetComponent<Text>();
         if (eventText != null)
@@ -226,24 +226,34 @@ public class DLCAAppEventChannel : MonoBehaviour
         if (canvas == null)
             return;
 
-        var go = new GameObject("EventText");
-        go.transform.SetParent(canvas.transform, false);
-        var rect = go.AddComponent<RectTransform>();
-        rect.anchorMin = new Vector2(0.5f, 0.5f);
-        rect.anchorMax = new Vector2(0.5f, 0.5f);
-        rect.pivot = new Vector2(0.5f, 0.5f);
-        rect.sizeDelta = new Vector2(900f, 280f);
-        rect.anchoredPosition = new Vector2(0f, -160f);
+        var panel = new GameObject("EventPanel", typeof(RectTransform), typeof(CanvasRenderer), typeof(Image));
+        panel.transform.SetParent(canvas.transform, false);
+        var panelRect = panel.GetComponent<RectTransform>();
+        panelRect.anchorMin = new Vector2(0f, 0.06f);
+        panelRect.anchorMax = new Vector2(1f, 0.66f);
+        panelRect.offsetMin = new Vector2(64f, 12f);
+        panelRect.offsetMax = new Vector2(-64f, -12f);
+        var image = panel.GetComponent<Image>();
+        image.color = new Color(0.97f, 0.98f, 0.99f, 0.94f);
+        image.raycastTarget = false;
+
+        var go = new GameObject("EventText", typeof(RectTransform));
+        go.transform.SetParent(panel.transform, false);
+        var rect = go.GetComponent<RectTransform>();
+        rect.anchorMin = Vector2.zero;
+        rect.anchorMax = Vector2.one;
+        rect.offsetMin = new Vector2(20f, 14f);
+        rect.offsetMax = new Vector2(-20f, -14f);
 
         eventText = go.AddComponent<Text>();
         eventText.font = Resources.GetBuiltinResource<Font>("Arial.ttf");
         if (eventText.font == null)
             eventText.font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
-        eventText.fontSize = 24;
+        eventText.fontSize = 30;
         eventText.color = new Color(0.2f, 0.2f, 0.2f, 1f);
         eventText.alignment = TextAnchor.UpperLeft;
         eventText.horizontalOverflow = HorizontalWrapMode.Wrap;
-        eventText.verticalOverflow = VerticalWrapMode.Overflow;
+        eventText.verticalOverflow = VerticalWrapMode.Truncate;
         eventText.raycastTarget = false;
     }
 

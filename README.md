@@ -10,7 +10,7 @@
 | `DLCAMicorphoneChannel` | `/pull_mic` | 接收访问端麦克风 PCM |
 | `DLCAAppEventChannel` | `/inner/app_event` | 接收用户上线、下线 |
 
-把应用在云流里跑起来后看 Player.log，或画面下方的 `EventText`。
+把应用在云流里跑起来后看 Player.log，或画面上从上到下的三块文字：自定义文本、麦克风、用户事件。
 
 ## 用户事件通道
 
@@ -89,4 +89,4 @@ void OnUserEvent(AppEventMessage msg)
 
 `IsOnline` / `OnlineCount` 按 `uid` 维护当前在线用户。新连接会先清空这张表，再按补发和后续事件重建。
 
-画面上如果有 `Canvas/EventText` 会直接更新它；没有的话脚本会在 `Canvas` 下创建一个。
+画面上的用户事件写在 `Canvas/EventPanel/EventText`。没有这块文字时，脚本会按同样的位置补一块。

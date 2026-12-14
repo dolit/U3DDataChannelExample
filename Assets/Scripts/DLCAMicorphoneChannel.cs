@@ -47,7 +47,7 @@ public class DLCAMicorphoneChannel : MonoBehaviour
             } else {
                 string message = System.Text.Encoding.UTF8.GetString(bytes);
                 Debug.Log(string.Format("DLCAMicorphoneChannel Receive Pcm Format: {0}", message));
-                GameObject go = GameObject.Find("Canvas/MicText");
+                GameObject go = GameObject.Find("Canvas/MicPanel/MicText");
                 if (go != null)
                 {
                     Text ta = go.GetComponent<Text>();
